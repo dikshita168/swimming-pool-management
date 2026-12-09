@@ -1,69 +1,140 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
+    <main>
+      {/* Navbar */}
+      <nav className="navbar">
+        <div className="logo">
+          Pool<span>Manager</span>
+        </div>
+
+        <div className="nav-links">
+          <Link href="/">Home</Link>
+          <a href="#features">Features</a>
+          <Link href="/login">Login</Link>
+          <Link href="/register" className="nav-button">
+            Register Your Business
+          </Link>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="hero">
+        <div className="hero-content">
+          <span className="hero-tag">
+            SMART SWIMMING POOL MANAGEMENT
+          </span>
+
           <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.js</code> file.
+            Manage Your Swimming Pool Business
+            <span> Smarter & Easier</span>
           </h1>
+
           <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+            Manage members, memberships, attendance and payments
+            from one simple platform. Spend less time on paperwork
+            and more time growing your swimming pool business.
+          </p>
+
+          <div className="hero-buttons">
+            <Link href="/register" className="primary-button">
+              Register Your Business
+            </Link>
+
+            <a href="#features" className="secondary-button">
+              Explore Features
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section className="features" id="features">
+        <div className="section-heading">
+          <span>OUR FEATURES</span>
+          <h2>Everything Your Pool Business Needs</h2>
+          <p>
+            Simple tools to manage your daily swimming pool operations.
           </p>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="feature-grid">
+          <div className="feature-card">
+            <div className="feature-icon">👥</div>
+            <h3>Member Management</h3>
+            <p>
+              Register members and maintain their personal
+              and membership details.
+            </p>
+          </div>
+
+          <div className="feature-card">
+            <div className="feature-icon">📅</div>
+            <h3>Membership Tracking</h3>
+            <p>
+              Track membership plans, expiry dates and renewals
+              easily.
+            </p>
+          </div>
+
+          <div className="feature-card">
+            <div className="feature-icon">📊</div>
+            <h3>Attendance Tracking</h3>
+            <p>
+              Maintain daily attendance records and monitor
+              member visits.
+            </p>
+          </div>
+
+          <div className="feature-card">
+            <div className="feature-icon">💳</div>
+            <h3>Payment Records</h3>
+            <p>
+              Keep track of membership payments and pending dues.
+            </p>
+          </div>
+
+          <div className="feature-card">
+            <div className="feature-icon">🔔</div>
+            <h3>Expiry Reminders</h3>
+            <p>
+              Stay informed about memberships that are
+              approaching expiry.
+            </p>
+          </div>
+
+          <div className="feature-card">
+            <div className="feature-icon">📈</div>
+            <h3>Business Overview</h3>
+            <p>
+              Get a clear overview of your members and
+              membership activity.
+            </p>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* Call to Action */}
+      <section className="cta">
+        <h2>Ready to Simplify Your Pool Management?</h2>
+        <p>
+          Register your swimming pool business and get started.
+        </p>
+
+        <Link href="/register" className="primary-button">
+          Get Started
+        </Link>
+      </section>
+
+      {/* Footer */}
+      <footer className="footer">
+        <p>
+          © {new Date().getFullYear()} PoolManager.
+          All rights reserved.
+        </p>
+      </footer>
+    </main>
   );
 }
