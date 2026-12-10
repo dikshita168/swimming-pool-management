@@ -16,6 +16,7 @@ export default function RegisterPage() {
       businessName: formData.get("businessName"),
       ownerName: formData.get("ownerName"),
       email: formData.get("email"),
+      password: formData.get("password"),
       phone: formData.get("phone"),
       address: formData.get("address"),
     };
@@ -34,6 +35,9 @@ export default function RegisterPage() {
       if (!response.ok || !result.success) {
         throw new Error(result.message || "Registration failed");
       }
+
+      console.log("API Status:", response.status);
+      console.log("API Response:", result);
 
       alert(`Registration successful! ID: ${result.businessId}`);
       form.reset();
@@ -115,6 +119,17 @@ export default function RegisterPage() {
                   type="email"
                   name="email"
                   placeholder="Enter email address"
+                  required
+                />
+              </div>
+
+              <div className="form-group">
+                <label>Password</label>
+                <input
+                  type="password"
+                  name="password"
+                  placeholder="Create a password"
+                  minLength={8}
                   required
                 />
               </div>
