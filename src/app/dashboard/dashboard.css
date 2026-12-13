@@ -702,3 +702,153 @@
     padding-left: 10px;
   }
 }
+
+
+/* Add Member Modal */
+
+.member-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+  overflow-y: auto;
+}
+
+.member-modal {
+  background: #ffffff;
+  width: 100%;
+  max-width: 520px;
+  padding: 30px;
+  border-radius: 14px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.member-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 25px;
+}
+
+.member-modal-header h2 {
+  font-size: 23px;
+  margin-bottom: 6px;
+  color: #0f172a;
+}
+
+.member-modal-header p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.member-modal-header button {
+  border: none;
+  background: #f1f5f9;
+  padding: 8px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.member-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 17px;
+}
+
+.member-input-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.member-input-group input,
+.member-input-group textarea,
+.member-input-group select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+}
+
+.member-input-group input:focus,
+.member-input-group textarea:focus,
+.member-input-group select:focus {
+  border-color: #398a91;
+}
+
+.member-input-group textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+.member-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.member-form-actions button {
+  padding: 12px 20px;
+  border-radius: 7px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.member-cancel-btn {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.member-save-btn {
+  background: #398a91;
+  color: white;
+}
+
+.member-save-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Quick action button reset */
+
+button.quick-action-card {
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  color: inherit;
+  border: none;
+  cursor: pointer;
+}
+
+.member-success {
+  padding: 12px 16px;
+  background: #dcfce7;
+  color: #166534;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.dashboard-loading {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+}
+
+.dashboard-loading p {
+  font-size: 16px;
+}

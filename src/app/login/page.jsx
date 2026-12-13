@@ -78,6 +78,7 @@ export default function LoginPage() {
       console.log("Business Login Successful");
       console.log("Business ID:", result.business.businessId);
       console.log("Business Name:", result.business.businessName);
+      console.log("Spreadsheet ID:", result.business.spreadsheetId);
 
       // 6. Redirect to dashboard
       router.replace("/dashboard");

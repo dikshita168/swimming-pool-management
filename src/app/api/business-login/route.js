@@ -73,7 +73,12 @@ export async function POST(request) {
     return NextResponse.json({
       success: true,
       message: "Login successful",
-      business: result.business,
+      business: {
+            businessId: result.business.businessId,
+            businessName: result.business.businessName,
+            ownerEmail: result.business.ownerEmail,
+            spreadsheetId: result.business.spreadsheetId,
+        },
     });
 
   } catch (error) {
