@@ -60,6 +60,12 @@ body {
   padding: 12px 20px;
   border-radius: 8px;
 }
+.nav-links .nav-button:hover {
+  background: #055962;
+  color: white;
+  /* padding: 12px 20px;
+  border-radius: 8px; */
+}
 
 /* Hero */
 
