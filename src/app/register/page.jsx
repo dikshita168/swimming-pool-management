@@ -22,31 +22,49 @@ export default function RegisterPage() {
     };
 
     try {
-      const response = await fetch("/api/register", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-      });
+        const response = await fetch("/api/register", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(data),
+        });
 
-      const result = await response.json();
+        // Read response as text first
+        const responseText = await response.text();
 
-      if (!response.ok || !result.success) {
-        throw new Error(result.message || "Registration failed");
+        console.log("API Status:", response.status);
+        console.log("API Raw Response:", responseText);
+
+        // Parse JSON safely
+        let result;
+
+        try {
+          result = JSON.parse(responseText);
+        } catch {
+          throw new Error(
+            `API returned invalid or empty response. Status: ${response.status}`
+          );
+        }
+
+        if (!response.ok || !result.success) {
+          throw new Error(
+            result.message || result.error || "Registration failed"
+          );
+        }
+
+        console.log("Registration successful:", result);
+
+        alert(`Registration successful! ID: ${result.businessId}`);
+
+        form.reset();
+
+      } catch (error) {
+        console.error("Registration error:", error);
+        alert(error.message);
       }
-
-      console.log("API Status:", response.status);
-      console.log("API Response:", result);
-
-      alert(`Registration successful! ID: ${result.businessId}`);
-      form.reset();
-
-    } catch (error) {
-      console.error("Registration error:", error);
-      alert(error.message);
     }
-  }
+  
 
   return (
     <main className="register-page">
