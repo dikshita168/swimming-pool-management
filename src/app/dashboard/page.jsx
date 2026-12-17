@@ -1,3 +1,8 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import { onAuthStateChanged } from "firebase/auth";
+import { auth } from "@/lib/firebase";
 
 import Link from "next/link";
 import "./dashboard.css";
@@ -89,6 +94,97 @@ const menuItems = [
 ];
 
 export default function DashboardPage() {
+
+    const [user, setUser] = useState(null);
+    const [showAddMember, setShowAddMember] = useState(false);
+    const [saving, setSaving] = useState(false);
+    const [error, setError] = useState("");
+
+    const [formData, setFormData] = useState({
+      name: "",
+      dob: "",
+      address: "",
+      membershipType: "Monthly",
+      amount: "",
+    });
+
+    useEffect(() => {
+      const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+        setUser(currentUser);
+      });
+
+      return () => unsubscribe();
+    }, []);
+
+    const handleInputChange = (e) => {
+      const { name, value } = e.target;
+
+      setFormData((prev) => ({
+        ...prev,
+        [name]: value,
+      }));
+    };
+
+    const handleAddMember = async (e) => {
+      e.preventDefault();
+
+      if (!user) {
+        setError("Please login first.");
+        return;
+      }
+
+      try {
+        setSaving(true);
+        setError("");
+
+        const idToken = await user.getIdToken();
+
+        const response = await fetch("/api/members", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${idToken}`,
+          },
+          body: JSON.stringify({
+            member: {
+              name: formData.name.trim(),
+              dob: formData.dob,
+              address: formData.address.trim(),
+              membershipType: formData.membershipType,
+              amount: Number(formData.amount),
+            },
+          }),
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(result.message || "Unable to add member.");
+        }
+
+        alert("Member added successfully!");
+
+        setFormData({
+          name: "",
+          dob: "",
+          address: "",
+          membershipType: "Monthly",
+          amount: "",
+        });
+
+        setShowAddMember(false);
+
+        // Refresh dashboard data after saving
+        window.location.reload();
+
+      } catch (err) {
+        console.error("Add member error:", err);
+        setError(err.message || "Something went wrong.");
+      } finally {
+        setSaving(false);
+      }
+    };
+
   return (
     <div className="dashboard-layout">
 
@@ -210,13 +306,18 @@ export default function DashboardPage() {
             </div>
 
             <div className="quick-actions">
-              <a href="#members" className="quick-action-card">
-                <span>➕</span>
-                <div>
-                  <h3>Add New Member</h3>
-                  <p>Register a new swimmer</p>
-                </div>
-              </a>
+                <button
+                  type="button"
+                  className="quick-action-card"
+                  onClick={() => setShowAddMember(true)}
+                >
+                  <span>➕</span>
+                  <div>
+                    <h3>Add New Member</h3>
+                    <p>Register a new swimmer</p>
+                  </div>
+                </button>
+                
 
               <a href="#attendance" className="quick-action-card">
                 <span>🕒</span>
@@ -330,7 +431,121 @@ export default function DashboardPage() {
               <h3>Payment Management</h3>
               <p>Payment history and pending dues will be available here.</p>
             </div>
-          </div>
+          </div> 
+
+          {showAddMember && (
+            <div className="modal-overlay">
+              <div className="member-modal">
+
+                <div className="modal-header">
+                  <div>
+                    <h2>Add New Member</h2>
+                    <p>Enter the swimmer's membership details.</p>
+                  </div>
+
+                  <button
+                    type="button"
+                    className="modal-close"
+                    onClick={() => setShowAddMember(false)}
+                  >
+                    ✕
+                  </button>
+                </div>
+
+                <form onSubmit={handleAddMember}>
+
+                  <div className="form-group">
+                    <label>Member Name</label>
+                    <input
+                      type="text"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleInputChange}
+                      placeholder="Enter member name"
+                      required
+                    />
+                  </div>
+
+                  <div className="form-group">
+                    <label>Date of Birth</label>
+                    <input
+                      type="date"
+                      name="dob"
+                      value={formData.dob}
+                      onChange={handleInputChange}
+                      required
+                    />
+                  </div>
+
+                  <div className="form-group">
+                    <label>Address</label>
+                    <textarea
+                      name="address"
+                      value={formData.address}
+                      onChange={handleInputChange}
+                      placeholder="Enter address"
+                      required
+                    />
+                  </div>
+
+                  <div className="form-group">
+                    <label>Membership Type</label>
+                    <select
+                      name="membershipType"
+                      value={formData.membershipType}
+                      onChange={handleInputChange}
+                      required
+                    >
+                      <option value="Monthly">Monthly</option>
+                      <option value="Quarterly">Quarterly</option>
+                      <option value="Half-Yearly">Half-Yearly</option>
+                      <option value="Yearly">Yearly</option>
+                      <option value="Day Pass">Day Pass</option>
+                    </select>
+                  </div>
+
+                  <div className="form-group">
+                    <label>Membership Amount (₹)</label>
+                    <input
+                      type="number"
+                      name="amount"
+                      value={formData.amount}
+                      onChange={handleInputChange}
+                      placeholder="Enter amount"
+                      min="0"
+                      step="0.01"
+                      required
+                    />
+                  </div>
+
+                  {error && (
+                    <p className="form-error">{error}</p>
+                  )}
+
+                  <div className="modal-actions">
+                    <button
+                      type="button"
+                      className="cancel-button"
+                      onClick={() => setShowAddMember(false)}
+                      disabled={saving}
+                    >
+                      Cancel
+                    </button>
+
+                    <button
+                      type="submit"
+                      className="save-button"
+                      disabled={saving}
+                    >
+                      {saving ? "Saving..." : "Save Member"}
+                    </button>
+                  </div>
+
+                </form>
+              </div>
+            </div>
+          )}
+
 
         </main>
       </div>

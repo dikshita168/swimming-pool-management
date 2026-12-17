@@ -11,6 +11,7 @@ import { getAuth } from "firebase-admin/auth";
 
 export const dynamic = "force-dynamic";
 
+// Initialize Firebase Admin
 function getFirebaseAdmin() {
   if (getApps().length > 0) {
     return getApps()[0];
@@ -40,7 +41,10 @@ export async function GET(request) {
 
     if (!authorization?.startsWith("Bearer ")) {
       return NextResponse.json(
-        { success: false, message: "Please login first." },
+        {
+          success: false,
+          message: "Please login first.",
+        },
         { status: 401 }
       );
     }
@@ -55,13 +59,13 @@ export async function GET(request) {
 
     const firebaseUid = decodedToken.uid;
 
-    // 3. Check Google Apps Script configuration
+    // 3. Check Apps Script configuration
     const scriptUrl = process.env.APPS_SCRIPT_URL;
     const secret = process.env.POOLMANAGER_SECRET;
 
     if (!scriptUrl || !secret) {
       console.error("Missing Apps Script environment variables:", {
-        GOOGLE_APPS_SCRIPT_URL: !scriptUrl,
+        APPS_SCRIPT_URL: !scriptUrl,
         POOLMANAGER_SECRET: !secret,
       });
 
@@ -69,10 +73,6 @@ export async function GET(request) {
         {
           success: false,
           message: "Google Apps Script configuration is missing.",
-          missing: {
-            GOOGLE_APPS_SCRIPT_URL: !scriptUrl,
-            POOLMANAGER_SECRET: !secret,
-          },
         },
         { status: 500 }
       );
@@ -93,7 +93,7 @@ export async function GET(request) {
       redirect: "follow",
     });
 
-    // 5. Parse response
+    // 5. Parse Apps Script response
     const responseText = await response.text();
 
     let result;
@@ -102,13 +102,10 @@ export async function GET(request) {
       result = JSON.parse(responseText);
     } catch {
       console.error("Invalid Apps Script response:", responseText);
-
       throw new Error("Google Apps Script returned invalid JSON.");
     }
 
     if (!response.ok || !result.success) {
-      console.error("Apps Script dashboard error:", result);
-
       return NextResponse.json(
         {
           success: false,
@@ -120,7 +117,9 @@ export async function GET(request) {
 
     // 6. Validate dashboard data
     if (!result.business || !result.stats) {
-      throw new Error("Business or dashboard statistics are missing.");
+      throw new Error(
+        "Business or dashboard statistics are missing."
+      );
     }
 
     // 7. Return dashboard data
